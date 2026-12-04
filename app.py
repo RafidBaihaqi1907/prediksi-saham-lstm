@@ -23,17 +23,153 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📈 Sistem Prediksi Saham Menggunakan LSTM")
 
-st.write(
-    "Aplikasi prediksi harga saham menggunakan "
-    "metode Long Short-Term Memory (LSTM)."
-)
+# ==========================================
+# TEMA LIQUID GLASS: MIDNIGHT / ELECTRIC BLUE / ORANGE
+# ==========================================
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-st.info(
-    "Upload dataset saham, lakukan training model, "
-    "evaluasi performa, dan prediksi harga berikutnya."
-)
+:root {
+    --midnight: #080B12;
+    --panel: rgba(20, 29, 45, 0.72);
+    --panel-strong: rgba(25, 37, 57, 0.88);
+    --blue: #268DFF;
+    --blue-light: #69B7FF;
+    --orange: #FF914D;
+    --text: #F2F6FF;
+    --muted: #9AAAC2;
+}
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+.stApp {
+    background:
+      radial-gradient(circle at 12% 5%, rgba(38,141,255,.17), transparent 30%),
+      radial-gradient(circle at 88% 12%, rgba(255,145,77,.10), transparent 26%),
+      linear-gradient(135deg, #070A10 0%, #0B1220 52%, #080B12 100%);
+    color: var(--text);
+}
+[data-testid="stHeader"] { background: rgba(8,11,18,.55); }
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(14,22,36,.96), rgba(8,12,20,.98));
+    border-right: 1px solid rgba(105,183,255,.16);
+}
+[data-testid="stSidebar"] > div { background: transparent; }
+.block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1450px; }
+h1, h2, h3 { color: #F4F7FF !important; letter-spacing: -0.035em; }
+p, label, .stMarkdown { color: #D5DFEF; }
+small, [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
+.glass-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 2.1rem;
+    border-radius: 26px;
+    border: 1px solid rgba(125,184,255,.24);
+    background: linear-gradient(120deg, rgba(25,43,68,.84), rgba(15,23,37,.72));
+    box-shadow: 0 18px 55px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.10);
+    backdrop-filter: blur(18px);
+    margin-bottom: 1.5rem;
+}
+.glass-hero:after {
+    content: "";
+    position: absolute;
+    width: 240px; height: 240px;
+    right: -65px; top: -105px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(38,141,255,.35), transparent 68%);
+    pointer-events: none;
+}
+.eyebrow {
+    color: #69B7FF; font-size: .76rem; font-weight: 800;
+    letter-spacing: .18em; text-transform: uppercase;
+}
+.hero-title {
+    color: #F5F8FF; font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08; font-weight: 800; margin: .55rem 0;
+}
+.hero-subtitle { color: #B7C6DC; font-size: 1rem; max-width: 780px; }
+.accent-blue { color: #69B7FF; }
+.accent-orange { color: #FF914D; }
+.glass-card {
+    background: linear-gradient(145deg, rgba(27,40,61,.78), rgba(14,21,34,.78));
+    border: 1px solid rgba(135,177,232,.17);
+    border-radius: 20px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 12px 35px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(14px);
+}
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, rgba(27,43,66,.86), rgba(15,23,37,.86));
+    border: 1px solid rgba(105,183,255,.18);
+    border-radius: 18px;
+    padding: 15px 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18);
+}
+div[data-testid="stMetric"] label { color: #9FB3CF !important; }
+div[data-testid="stMetric"] [data-testid="stMetricValue"] { color: #F4F7FF !important; }
+.stButton > button, .stDownloadButton > button {
+    border: 1px solid rgba(105,183,255,.42);
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(110deg, #147BE8, #268DFF);
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(38,141,255,.22);
+    transition: .2s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    border-color: #FF914D; color: white;
+    background: linear-gradient(110deg, #197FEA, #FF914D);
+    transform: translateY(-1px);
+}
+.stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"],
+[data-testid="stFileUploader"] section {
+    background: rgba(12,19,31,.78) !important;
+    border-color: rgba(105,183,255,.25) !important;
+    border-radius: 12px !important;
+    color: #F2F6FF !important;
+}
+[data-testid="stFileUploader"] section {
+    border: 1px dashed rgba(105,183,255,.55) !important;
+    padding: 1rem;
+}
+[data-testid="stFileUploader"] section:hover { border-color: #FF914D !important; }
+.stAlert {
+    background: rgba(25,42,65,.72);
+    border: 1px solid rgba(105,183,255,.20);
+    border-radius: 14px;
+}
+hr { border-color: rgba(135,177,232,.16) !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid rgba(105,183,255,.16);
+    border-radius: 14px;
+    overflow: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+st.markdown("""
+<div class="glass-hero">
+  <div class="eyebrow">STOCK ANALYTICS • LSTM ENGINE</div>
+  <div class="hero-title">Sistem Prediksi Saham<br><span class="accent-blue">Menggunakan LSTM</span></div>
+  <div class="hero-subtitle">
+    Analisis data historis, latih model Long Short-Term Memory,
+    evaluasi performa, dan hasilkan estimasi harga untuk langkah berikutnya.
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="glass-card">
+  <span class="accent-blue"><b>WORKFLOW</b></span>
+  &nbsp; Upload dataset <span class="accent-orange">→</span>
+  Preprocessing <span class="accent-orange">→</span>
+  Training <span class="accent-orange">→</span>
+  Evaluasi & Prediksi
+</div>
+""", unsafe_allow_html=True)
 
 
 # ==========================================
@@ -240,9 +376,13 @@ if uploaded_file is not None:
         fig_history.update_layout(
             xaxis_title="Tanggal",
             yaxis_title="Harga Penutupan",
-            template="plotly_white",
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(12,19,31,0.35)",
+            font=dict(color="#D5DFEF"),
             hovermode="x unified"
         )
+        fig_history.update_traces(line=dict(color="#268DFF", width=2.8))
 
         st.plotly_chart(
             fig_history,
@@ -627,8 +767,12 @@ if uploaded_file is not None:
                 title="Training Loss dan Validation Loss",
                 xaxis_title="Epoch",
                 yaxis_title="Loss",
-                template="plotly_white"
+                template="plotly_dark",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(12,19,31,0.35)",
+                font=dict(color="#D5DFEF")
             )
+            fig_loss.update_traces(line=dict(width=2.6))
 
             st.plotly_chart(
                 fig_loss,
@@ -669,8 +813,12 @@ if uploaded_file is not None:
                 xaxis_title="Tanggal",
                 yaxis_title="Harga Penutupan",
                 hovermode="x unified",
-                template="plotly_white"
+                template="plotly_dark",
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(12,19,31,0.35)",
+                font=dict(color="#D5DFEF")
             )
+            fig_compare.update_traces(line=dict(width=2.6))
 
             st.plotly_chart(
                 fig_compare,
